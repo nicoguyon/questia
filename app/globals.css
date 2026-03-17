@@ -1,0 +1,95 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg-primary: #0a0a1a;
+  --color-bg-secondary: #12122a;
+  --color-bg-card: #1a1a3e;
+  --color-bg-hover: #222255;
+  --color-accent-violet: #a855f7;
+  --color-accent-cyan: #06b6d4;
+  --color-accent-magenta: #ec4899;
+  --color-accent-green: #22c55e;
+  --color-accent-orange: #f97316;
+  --color-accent-red: #ef4444;
+  --color-text-primary: #f0f0ff;
+  --color-text-secondary: #9ca3bf;
+  --color-xp-gold: #fbbf24;
+  --font-display: "Space Grotesk", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
+}
+
+@layer base {
+  body {
+    background: var(--color-bg-primary);
+    color: var(--color-text-primary);
+    font-family: var(--font-body);
+  }
+}
+
+/* Glow effects */
+.glow-violet {
+  box-shadow: 0 0 20px rgba(168, 85, 247, 0.4), 0 0 60px rgba(168, 85, 247, 0.1);
+}
+.glow-cyan {
+  box-shadow: 0 0 20px rgba(6, 182, 212, 0.4), 0 0 60px rgba(6, 182, 212, 0.1);
+}
+.glow-magenta {
+  box-shadow: 0 0 20px rgba(236, 72, 153, 0.4), 0 0 60px rgba(236, 72, 153, 0.1);
+}
+.glow-green {
+  box-shadow: 0 0 20px rgba(34, 197, 94, 0.4), 0 0 60px rgba(34, 197, 94, 0.1);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--color-bg-primary); }
+::-webkit-scrollbar-thumb { background: var(--color-accent-violet); border-radius: 3px; }
+
+/* KaTeX overrides */
+.katex { color: var(--color-text-primary) !important; font-size: 1.1em !important; }
+
+/* Streak fire animation */
+@keyframes fire-pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.2); }
+}
+.fire-pulse { animation: fire-pulse 1s ease-in-out infinite; }
+
+/* XP particles */
+@keyframes float-up {
+  0% { opacity: 1; transform: translateY(0) scale(1); }
+  100% { opacity: 0; transform: translateY(-60px) scale(0.5); }
+}
+.xp-particle { animation: float-up 1s ease-out forwards; }
+
+/* World node pulse */
+@keyframes node-pulse {
+  0%, 100% { box-shadow: 0 0 10px currentColor; }
+  50% { box-shadow: 0 0 25px currentColor, 0 0 50px currentColor; }
+}
+.node-pulse { animation: node-pulse 2s ease-in-out infinite; }
+
+/* Safe area for iPhone notch/home indicator */
+@supports (padding: env(safe-area-inset-bottom)) {
+  .safe-bottom {
+    padding-bottom: env(safe-area-inset-bottom, 16px);
+  }
+}
+
+/* Prevent iOS text zoom on input focus */
+input, textarea, select {
+  font-size: 16px;
+}
+
+/* Smooth momentum scrolling on iOS */
+.scroll-ios {
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Touch-friendly tap targets */
+@layer base {
+  button, a, [role="button"] {
+    min-height: 44px;
+    min-width: 44px;
+  }
+}
